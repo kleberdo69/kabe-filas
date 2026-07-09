@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KABE FILAS - Sistema Automatizado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="mouse-glow" id="mouseGlow"></div>
+<div class="bg-glow"><div class="g1"></div><div class="g2"></div><div class="g3"></div><div class="g4"></div><div class="g5"></div></div>
+<div class="bg-grid"></div>
+<div class="bg-shapes" id="shapes"></div>
+<div class="bg-scanlines"></div>
+<div class="bg-particles" id="particles"></div>
+<div class="bg-sparkles" id="sparkles"></div>
+<div class="auth-embers" id="authEmbers"></div>
+
+<!-- AUTH PAGE -->
+<div class="auth-page" id="authPage">
+  <div class="auth-card">
+    <div class="auth-shimmer"></div>
+    <div class="card-particles" id="cardParticles"></div>
+    <div class="auth-logo">
+      <div class="logo-icon" id="authLogoIcon">K</div>
+      <h1>KABE FILAS</h1>
+      <p id="authSubtitle">Sistema Automatizado</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth="login">Entrar</button>
+      <button class="auth-tab" data-auth="register">Criar Conta</button>
+    </div>
+
+    <div class="auth-msg" id="authMsg"></div>
+
+    <div class="auth-forms">
+      <!-- LOGIN -->
+      <div class="auth-form active" id="formLogin">
+        <div class="form-group">
+          <label>Usuario</label>
+          <input type="text" id="loginUser" placeholder="Seu nome de usuario" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="loginPass" placeholder="Sua senha" autocomplete="current-password">
+        </div>
+        <button class="btn-auth" id="btnLogin">
+          <span class="btn-text">Entrar</span>
+          <span class="btn-loader"></span>
+        </button>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-form" id="formRegister">
+        <div class="form-group">
+          <label>Usuario</label>
+          <input type="text" id="regUser" placeholder="Crie um nome de usuario" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="regPass" placeholder="Crie uma senha" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label>Confirmar Senha</label>
+          <input type="password" id="regPass2" placeholder="Repita a senha" autocomplete="new-password">
+        </div>
+        <div class="form-group" id="regKeyGroup">
+          <label>Key de Ativacao</label>
+          <input type="text" id="regKey" placeholder="Insira sua key">
+        </div>
+        <div class="form-group" id="regAdminGroup" style="display:none">
+          <label>Senha de Admin</label>
+          <input type="password" id="regAdminPass" placeholder="Senha de administrador">
+        </div>
+        <div class="auth-divider">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-muted);font-size:12px">
+            <input type="checkbox" id="regAdminToggle" style="accent-color:var(--accent)"> Sou admin
+          </label>
+        </div>
+        <button class="btn-auth" id="btnRegister">
+          <span class="btn-text">Criar Conta</span>
+          <span class="btn-loader"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="app" style="display:none">
+  <aside id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">K</div>
+      <div class="logo-text">
+        <h1>KABE FILAS</h1>
+        <span>Sistema Automatizado</span>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-tab="dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-btn" data-tab="config">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        Configurações
+      </button>
+      <button class="nav-btn" data-tab="queue">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Iniciar Filas
+      </button>
+      <button class="nav-btn" data-tab="matches">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Partidas
+        <span class="nav-badge" id="matchBadge" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" data-tab="plans">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Meus Planos
+      </button>
+      <button class="nav-btn" data-tab="keys">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        Resgatar Key
+      </button>
+      <button class="nav-btn" id="navAdmin" data-tab="admin" style="display:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Admin
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar" id="userAvatar">?</div>
+        <div>
+          <div class="user-name" id="userName">Carregando...</div>
+          <div class="user-id" id="userId"></div>
+        </div>
+      </div>
+      <button class="btn-logout" id="btnLogout" title="Sair">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Sair</span>
+      </button>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <div class="tab-content active" id="tab-dashboard">
+      <div class="page-header">
+        <div>
+          <h2>Dashboard</h2>
+          <p>Monitore suas filas em tempo real</p>
+        </div>
+        <div class="header-badge">
+          <span class="badge-dot" id="statusDot"></span>
+          <span id="headerStatus">Inativo</span>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-session">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value" id="statStatus">Inativo</div>
+            <div class="stat-label">Status da Sessao</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-time">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value" id="statUptime">--:--</div>
+            <div class="stat-label">Tempo Restante</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-plans">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value" id="statPlans">0</div>
+            <div class="stat-label">Planos Ativos</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-user">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value" id="statUser">---</div>
+            <div class="stat-label">Conta</div>
+          </div>
+        </div>
+      </div>
+      <div class="log-container">
+        <div class="log-header">
+          <h3>Logs da Sessao</h3>
+          <span class="log-counter" id="logCounter">0 eventos</span>
+        </div>
+        <div class="log-box" id="logBox">
+          <div class="log-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.3;margin-bottom:12px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Nenhuma atividade ainda.<br>Inicie uma sessao para ver logs.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-config">
+      <div class="page-header">
+        <h2>Configurações</h2>
+        <p>Configure sua conta do Discord e mensagens automaticas</p>
+      </div>
+      <div class="config-form">
+        <div class="form-group">
+          <label>Token da Conta Discord</label>
+          <div class="input-with-btn">
+            <input type="password" id="cfgToken" placeholder="Token da sua conta Discord">
+            <button class="btn-sm" id="btnVerifyToken">Verificar</button>
+          </div>
+          <div class="field-info" id="tokenStatus"></div>
+        </div>
+        <div class="form-group">
+          <label>Mensagem Automatica</label>
+          <textarea id="cfgMsg" rows="3" placeholder="Mensagem enviada ao entrar na fila. Ex: UMP e XM8 sem mobilador, 17 ou 18$$"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Mencionar Oponente (s)</label>
+            <input type="number" id="cfgMention" placeholder="Ex: 5" min="0">
+          </div>
+          <div class="form-group">
+            <label>Confirmar Auto (s)</label>
+            <input type="number" id="cfgConfirm" placeholder="Ex: 3" min="0">
+          </div>
+        </div>
+        <button class="btn-primary" id="btnSaveConfig">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Salvar Configuracoes
+        </button>
+        <div class="msg" id="configMsg"></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-queue">
+      <div class="page-header">
+        <h2>Iniciar Filas</h2>
+        <p>Selecione formato, tipo e valor para comecar</p>
+      </div>
+      <div class="queue-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Formato</label>
+            <select id="queueFormat">
+              <option value="">Selecione...</option>
+              <option value="1v1">1v1</option>
+              <option value="2v2">2v2</option>
+              <option value="3v3">3v3</option>
+              <option value="4v4">4v4</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tipo</label>
+            <select id="queueType">
+              <option value="">Selecione o formato primeiro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Valor das Apostas (R$)</label>
+          <input type="text" id="queueValue" placeholder="Ex: 10,00">
+        </div>
+        <div class="queue-actions">
+          <button class="btn-primary btn-start" id="btnStartQueue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Iniciar Filas
+          </button>
+          <button class="btn-danger" id="btnStopQueue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12"/></svg>
+            Parar
+          </button>
+        </div>
+        <div class="queue-status" id="queueStatus"></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-matches">
+      <div class="page-header">
+        <div>
+          <h2>Partidas Encontradas</h2>
+          <p>Partidas confirmadas (GO / Vamos)</p>
+        </div>
+        <span class="log-counter" id="matchCounter">0 partidas</span>
+      </div>
+      <div class="log-container">
+        <div class="log-header">
+          <h3>Historico de Partidas</h3>
+          <button class="btn-sm" id="btnClearMatches" style="padding:4px 12px;font-size:10px">Limpar</button>
+        </div>
+        <div class="log-box" id="matchBox">
+          <div class="log-empty" id="matchEmpty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.3;margin-bottom:12px"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Nenhuma partida encontrada ainda.<br>As partidas com GO aparecerao aqui.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-plans">
+      <div class="page-header">
+        <h2>Meus Planos</h2>
+        <p>Veja o status dos seus planos ativos</p>
+      </div>
+      <div class="plans-grid" id="plansGrid">
+        <div class="plan-card" data-format="1v1">
+          <div class="plan-icon">1</div>
+          <h3>1v1</h3>
+          <div class="plan-status">Carregando...</div>
+        </div>
+        <div class="plan-card" data-format="2v2">
+          <div class="plan-icon">2</div>
+          <h3>2v2</h3>
+          <div class="plan-status">Carregando...</div>
+        </div>
+        <div class="plan-card" data-format="3v3">
+          <div class="plan-icon">3</div>
+          <h3>3v3</h3>
+          <div class="plan-status">Carregando...</div>
+        </div>
+        <div class="plan-card" data-format="4v4">
+          <div class="plan-icon">4</div>
+          <h3>4v4</h3>
+          <div class="plan-status">Carregando...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-keys">
+      <div class="page-header">
+        <h2>Resgatar Key</h2>
+        <p>Adicione mais tempo aos seus planos</p>
+      </div>
+      <div class="key-form">
+        <div class="key-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        </div>
+        <div class="form-group">
+          <label>Nova Key</label>
+          <input type="text" id="keyInput" placeholder="Ex: ABCD1234">
+        </div>
+        <button class="btn-primary" id="btnRedeemKey">Resgatar Key</button>
+        <div class="msg" id="keyMsg"></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-admin">
+      <div class="page-header">
+        <h2>Painel Administrativo</h2>
+        <p>Gerenciamento do sistema</p>
+      </div>
+      <div class="config-form" style="margin-bottom:20px">
+        <h3 class="section-title">Tornar-se Admin</h3>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Para se tornar admin, insira a senha de administrador.</p>
+        <div class="form-group">
+          <label>Senha de Admin</label>
+          <input type="password" id="adminPassword" placeholder="Senha de administrador">
+        </div>
+        <button class="btn-primary" id="btnSetAdmin">Tornar-me Admin</button>
+        <div class="msg" id="adminMsg"></div>
+      </div>
+      <div class="config-form" id="adminKeyGen" style="display:none">
+        <h3 class="section-title">Gerar Keys</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Formato</label>
+            <select id="genFormat">
+              <option value="1v1">1v1</option>
+              <option value="2v2">2v2</option>
+              <option value="3v3">3v3</option>
+              <option value="4v4">4v4</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tipo</label>
+            <select id="genType">
+              <option value="diario">Diario</option>
+              <option value="semanal">Semanal</option>
+              <option value="mensal">Mensal</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quantidade (dias)</label>
+            <input type="number" id="genQtd" value="1" min="1">
+          </div>
+          <div class="form-group">
+            <label>Qtd de Keys</label>
+            <input type="number" id="genQtdKeys" value="1" min="1" max="50">
+          </div>
+        </div>
+        <button class="btn-primary" id="btnGenerateKeys">Gerar Keys</button>
+        <div class="msg" id="genMsg"></div>
+        <div class="log-box" id="genOutput" style="margin-top:12px;display:none;max-height:300px"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

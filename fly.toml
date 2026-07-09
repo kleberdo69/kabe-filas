@@ -1,0 +1,23 @@
+app = "kabe-filas"
+primary_region = "gig"
+kill_signal = "SIGINT"
+
+[build]
+  builder = "heroku/buildpacks:20"
+
+[env]
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[mounts]
+  source = "kabe_data"
+  destination = "/data"
+
+[deploy]
+  release_command = "mkdir -p /data"

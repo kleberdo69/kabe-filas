@@ -1,0 +1,11 @@
+name: kabe-filas
+service:
+  port: 8080
+  routes:
+    - path: /
+      port: 8080
+  env:
+    - key: PORT
+      value: "8080"
+    - key: DATA_DIR
+      value: "/data"
